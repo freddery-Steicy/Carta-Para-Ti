@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti, Steicy Coral ❤️</title>
+  <link rel="icon" type="image/png" href="SteicyCoral.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6d28d9; /* Púrpura elegante */
+      --secondary: #f472b6; /* Rosa suave */
+      --accent: #facc15; /* Dorado mágico */
+      --text: #1f2937; /* Texto oscuro */
+      --bg: linear-gradient(135deg, #ede9fe 0%, #fce7f3 50%, #fef9c3 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --shadow: 0 8px 30px rgba(109, 40, 217, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      scroll-behavior: smooth;
+      padding: 20px;
+    }
+
+    #clock {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    /* Fondo dinámico */
+    .bg-effects {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: floatStar 15s linear infinite;
+    }
+
+    @keyframes floatStar {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+    }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0;
+      animation: heartFloat 6s ease-out forwards;
+    }
+
+    @keyframes heartFloat {
+      0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.5); }
+      10% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(var(--x-end), var(--y-end)) rotate(360deg) scale(1.5); }
+    }
+
+    /* Animaciones */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* Títulos */
+    h1.main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--primary);
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(109, 40, 217, 0.3);
+      margin: 30px 0;
+      animation: heartbeat 3s infinite ease-in-out;
+    }
+
+    /* Portrait */
+    .portrait {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: url('SteicyCoral.png') center/cover no-repeat;
+      border: 5px solid var(--card-bg);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Card inicial */
+    .card-start {
+      width: 90%;
+      max-width: 400px; /* Reducido para un diseño más compacto */
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 15px; /* Margen interno reducido */
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: fadeInUp 1s ease;
+      margin: 20px auto; /* Centrado con margen automático */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px; /* Espaciado vertical */
+      position: relative;
+      overflow: visible;
+    }
+
+    .card-start > div {
+      width: 100%; /* Ocupa todo el ancho disponible */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-start h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    /* Botones */
+    .btn, .btn-regresar, .story-btn {
+      display: inline-block;
+      width: 160px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s ease;
+      margin: 8px 0;
+      animation: fadeInUp 1.2s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover, .btn-regresar:hover, .story-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 20px rgba(109, 40, 217, 0.3);
+    }
+
+    /* Secciones */
+    .container, .momentos, .musica, .enamore, .galeria {
+      display: none;
+      opacity: 0;
+      width: 100%;
+      max-width: 550px;
+      padding: 30px 15px;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .show {
+      display: flex;
+      opacity: 1;
+      animation: fadeInUp 1s ease;
+    }
+
+    /* Textblock */
+    .textblock {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 20px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      margin-bottom: 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .textblock h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .textblock p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Momentos */
+    .moment-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+      animation: fadeInUp 1s ease;
+    }
+
+    .moment-card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .moment-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .moment-card .fecha {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .moment-card p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* Canciones */
+    .song-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+      animation: fadeInUp 1s ease;
+    }
+
+    .song-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .song-card p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Historia interactiva */
+    .story-game {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .story-step {
+      display: none;
+      animation: fadeInUp 1s ease;
+    }
+
+    .story-step.active {
+      display: block;
+    }
+
+    .story-step h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .story-step p {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* Galería */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .gallery-item {
+      cursor: pointer;
+      animation: float 4s ease-in-out infinite;
+      animation-delay: calc(var(--index) * 0.2s);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slideshow-container {
+      width: 100%;
+      max-height: 80vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mySlides {
+      display: none;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .mySlides img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: fixed;
+      top: 50%;
+      padding: 16px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      transition: 0.3s ease;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .prev:hover, .next:hover {
+      background: var(--secondary);
+    }
+
+    .close {
+      position: fixed;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      margin: 20px 0;
+      color: var(--secondary);
+      font-size: 1rem;
+      text-align: center;
+      animation: fadeInUp 2s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      h1.main-title { font-size: 2.5rem; }
+      .portrait { width: 140px; height: 140px; }
+      .textblock h2 { font-size: 1.4rem; }
+      .textblock p { font-size: 0.9rem; }
+      .card-start { max-width: 90%; }
+      .btn, .btn-regresar, .story-btn { width: 140px; }
+      .modal-content { max-width: 95%; }
+      .mySlides img { max-height: 60vh; }
+      .prev, .next { font-size: 18px; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="clock"></div>
+  <div class="bg-effects" id="bgEffects"></div>
+
+  <div class="card-start" id="cardStart">
+    <div>
+      <h2>📜 Carta para ti 📜</h2>
+      <button id="btnCarta" class="btn" aria-label="Leer la carta">Leer Carta</button>
+    </div>
+    <div>
+      <h2>🎶 Te la dedico 🎶</h2>
+      <button id="btnMusica" class="btn" aria-label="Escuchar música">Escuchar Música</button>
+    </div>
+    <div>
+      <h2></h2>
+      <button id="btnMomentosInicio"</button>
+    </div>
+    <div>
+      <h2>¿Cómo me enamoré?</h2>
+      <button id="btnEnamore" class="btn" aria-label="Ver historia de amor">Ver Historia</button>
+    </div>
+    <div>
+      <h2></h2>
+      <button id="btnGaleria"</button>
+    </div>
+  </div>
+
+  <div class="container" id="container">
+    <h1 class="main-title">Para ti, Steicy Coral.</h1>
+    <div class="portrait"></div>
+    <div class="textblock">
+      <h2>🌷 Carta para ti, Steicy Coral 🌷</h2>
+      <p>Mi amor, Steicy Coral ❤️
+
+
+
+Hoy quiero aprovechar este momento para escribirte algo que salga desde lo más profundo de mi corazón. Han pasado ya siete meses — casi ocho — desde que llegaste a mi vida, y cada día a tu lado ha sido una bendición. No hay palabras suficientes para describir lo mucho que te amo y lo agradecido que me siento por tenerte conmigo.
+
+
+
+Desde que te conocí, supe que eras especial. Tu forma de ser, tu sonrisa, tu ternura y esa manera tan única en la que haces que todo sea mejor… han cambiado mi vida por completo. Me has enseñado lo que significa amar de verdad, cuidar, valorar y compartir sueños.
+
+
+
+No ha sido solo el tiempo lo que nos une, sino todo lo que hemos vivido juntos: las risas, las conversaciones eternas, los momentos de apoyo y hasta las pequeñas diferencias que nos han hecho crecer como pareja. Contigo aprendí que el amor no es solo sentir, sino también elegir —elegirte cada día— porque no hay nadie más con quien quiera construir mi futuro.
+
+
+
+Steicy, gracias por tanto. Gracias por tu paciencia, por tu cariño, por creer en mí incluso cuando yo dudo. Gracias por hacerme sentir amado de una forma tan sincera. Quiero que sepas que mi amor por ti no deja de crecer, que cada día encuentro nuevas razones para seguir enamorándome de ti.
+
+
+
+Prometo seguir cuidando lo nuestro, seguir siendo ese hombre que te respalde, que te valore y que te haga sentir lo importante que eres. Porque tú no eres solo mi novia… eres mi compañera, mi refugio y mi motivo.
+
+
+
+Te amo con todo mi corazón, y quiero seguir sumando meses, años y toda una vida a tu lado.
+
+
+
+Con todo mi amor,
+
+Tu novio que te ama más que nunca.</p>
+      <p style="margin-top:20px;font-weight:bold;">Att: Freddery Velez</p>
+      <button id="btnRegresar" class="btn-regresar" aria-label="Regresar al menú">Regresar</button>
+    </div>
+    <footer>— Freddery 💖 —</footer>
+  </div>
+
+  <div class="musica" id="musica">
+    <h1 class="main-title">Música dedicada</h1>
+    <div class="song-card">
+      <h3>🎧 Canción: Beéle, Ovy On The Drums - mi refe</h3>
+	  <p>Esta canción para mí es especial porque, cuando empezaron los rumores, te la dediqué; cuando sentí que estábamos preparados para salir a la luz sin miedo a lo que las personas dijeran; cuando me enamoré de ti; cuando dejó de importarme quién hablaba y comentaba.</p>
+      <iframe src="https://www.youtube.com/embed/w8l33K5D5CI" allowfullscreen></iframe>
+    </div>
+	<div class="song-card">
+      <h3>🎧 Canción: 3AM - Distancia</h3>
+	  <p>Esta canción te la dedico queriendo hacerte saber que no importa la distancia ni lo duro que esté siendo para nosotros, no me iré, porque te amo a la distancia, te amo a 100 metros y te amaré, aun si estás al final del planeta.</p>
+      <iframe src="https://www.youtube.com/embed/Y127lIfY_9A" allowfullscreen></iframe>
+    </div>
+    <div class="song-card">
+      <h3>🎧 Canción: Beéle - quédate</h3>
+	  <p>Con esta canción quiero expresar lo que siente mi corazón al saber que te quieres ir, que te quieres rendir, y él te dice que te quedes, que te quedes con nosotros. ¿Cómo me explico que la mujer que más amo ya no se sienta igual, que quiera irse de mi vida? Aún tengo tanto por dar, por ti, por mí, por nosotros.</p>
+      <iframe src="https://www.youtube.com/embed/0ElD2qJ5ZoU" allowfullscreen></iframe>
+    </div>
+	<div class="song-card">
+      <h3>🎧 Canción: ‪AnuelAA‬ & Ozuna - PERFECTO</h3>
+	  <p>Con esta canción quiero decirte que no me excusaré por todas las tonterías que he hecho en la relación, que tengo mucha culpa de todo lo que ha estado pasando. Sé que no soy perfecto, y también sé que no arregla nada decir “lo siento” o “perdón”, pero siento que te lastimé y me siento mal cada vez que hago algo que te hace daño.</p>
+      <iframe src="https://www.youtube.com/embed/IJjPH9d0rys" allowfullscreen></iframe>
+    </div>
+    <button id="btnVolverMusica" class="btn-regresar" aria-label="Regresar al menú">Regresar</button>
+  </div>
+
+  <div class="momentos" id="momentos">
+    <h1 class="main-title">Momentos Vividos</h1>
+    <div class="moment-card">
+      <img src="PrimerMensaje.png" alt="Momento en el que te conocí">
+      <h3>Momento en el que te conocí</h3>
+      <div class="fecha">📅 17 de septiembre de 2025</div>
+      <p>Ese día sentí como si mi corazón hubiese estado mucho tiempo cubierto de polvo; mis pensamientos sobre el amor revivieron, y aunque duramos un mes sin hablarnos en persona, sentí una conexión en cada mensaje, en cada mirada y en cada sonrisa. Recuerdo que el primer viernes de empresa vi el mar y el cielo tan azules, que sentí como si mis días comenzaran a iluminarse y a llenarse de color.</p>
+    </div>
+    <div class="moment-card">
+      <img src="flores.png" alt="Primer día que hablamos de verdad">
+      <h3>El día en que te di flores amarillas</h3>
+      <div class="fecha">📅 21 de septiembre de 2025</div>
+      <p>Realmente tenía un poco de nervios ese día; fue la primera vez que mi corazón sintió algo tan especial. Automáticamente, mi corazón se abrió hacia ti. Cuando me diste ese abrazo, para mí fueron como veinte segundos en los que mis problemas se apagaron, las voces interiores se silenciaron. Aunque hayan sido gestos simples, los hice con el corazón. Siento que esas flores se ven muy bonitas, igual que tú.</p>
+    </div>
+    <div class="moment-card">
+      <img src="ojos.png" alt="Día de la confianza">
+      <h3>Primer día que sentí confianza hacia ti</h3>
+      <div class="fecha">📅 3 de octubre de 2025</div>
+      <p>Aunque el momento fue chistoso, fue un día en el que me hiciste sentir confiado al enviarme ese chinchón que te diste en la frente. Aún lo recuerdo, y tus ojos siguen siendo hermosos.</p>
+    </div>
+    <button id="btnVolverInicio" class="btn-regresar" aria-label="Regresar al menú">Regresar</button>
+  </div>
+
+  <div class="enamore" id="enamore">
+  <h1 class="main-title">Cómo me enamoré</h1>
+  <div class="story-game">
+    <div class="story-step active" id="step1">
+      <h3>Razones</h3>
+      <p>Sabes por qué me enamoré de ti… me enamoré de ti por tu sencillez, porque no eres materialista, porque eres una persona que se esconde detrás de un escudo frío protegiendo sus sentimientos, pero al final tienes bastante que dar y mucho amor para ofrecer. Me enamoré de ti por el amor que me diste, por tu trato hacia mí, porque todo de ti me enamoró: tu cuidado y todo tu amor.</p>
+      <button class="story-btn" onclick="nextStep(2)" aria-label="Continuar al paso 2">Continuar ❤️</button>
+    </div>
+
+    <div class="story-step" id="step2">
+      <h3>Mi promesa</h3>
+      <p>Te he hecho muchas promesas a lo largo de la relación, pero esta vez cumpliré como un hombre. Prometo amarte y tratarte como se debe, no volver a herirte y hacerte sentir mi reina. Prometo amarte hasta la eternidad, que seas mi esposa y la madre de mis futuros hijos, porque no quiero a otra, solo a ti. ❤️</p>
+      <button class="story-btn btn-regresar" onclick="returnToMain()" aria-label="Regresar al menú">Regresar</button>
+    </div>
+  </div>
+
+  <button id="btnVolverEnamore" class="btn-regresar" aria-label="Regresar al menú">Regresar</button>
+  </div>
+
+  <div class="galeria" id="galeria">
+    <h1 class="main-title">Galería de Fotos</h1>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-index="0" onclick="openModal(0)" style="--index:0">
+        <img src="PrimerMensaje.png" alt="Primer Mensaje">
+      </div>
+      <div class="gallery-item" data-index="1" onclick="openModal(1)" style="--index:1">
+        <img src="flores.png" alt="Flores Amarillas">
+      </div>
+      <div class="gallery-item" data-index="2" onclick="openModal(2)" style="--index:2">
+        <img src="ojos.png" alt="Ojos Hermosos">
+      </div>
+      <div class="gallery-item" data-index="3" onclick="openModal(3)" style="--index:3">
+        <img src="SteicyCoral.png" alt="Steicy Coral">
+      </div>
+      <div class="gallery-item" data-index="4" onclick="openModal(4)" style="--index:4">
+        <img src="Freddery.png" alt="Freddery">
+      </div>
+      <div class="gallery-item" data-index="5" onclick="openModal(5)" style="--index:5">
+        <img src="cartaSteicyCoral.png" alt="Carta Steicy Coral">
+      </div>
+    </div>
+    <button id="btnVolverGaleria" class="btn-regresar" aria-label="Regresar al menú">Regresar</button>
+  </div>
+
+  <div id="photoModal" class="modal">
+    <span class="close" onclick="closeModal()" aria-label="Cerrar galería">&times;</span>
+    <div class="modal-content">
+      <div class="slideshow-container" id="slideshowContainer">
+        <div class="mySlides" data-index="0">
+          <img src="PrimerMensaje.png" alt="Primer Mensaje">
+        </div>
+        <div class="mySlides" data-index="1">
+          <img src="flores.png" alt="Flores Amarillas">
+        </div>
+        <div class="mySlides" data-index="2">
+          <img src="ojos.png" alt="Ojos Hermosos">
+        </div>
+        <div class="mySlides" data-index="3">
+          <img src="SteicyCoral.png" alt="Steicy Coral">
+        </div>
+        <div class="mySlides" data-index="4">
+          <img src="Freddery.png" alt="Freddery">
+        </div>
+        <div class="mySlides" data-index="5">
+          <img src="cartaSteicyCoral.png" alt="Carta Steicy Coral">
+        </div>
+      </div>
+      <a class="prev" onclick="plusSlides(-1)" aria-label="Imagen anterior">&#10094;</a>
+      <a class="next" onclick="plusSlides(1)" aria-label="Imagen siguiente">&#10095;</a>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+
+  <script>
+    const cardStart = document.getElementById('cardStart');
+    const container = document.getElementById('container');
+    const momentos = document.getElementById('momentos');
+    const musica = document.getElementById('musica');
+    const enamore = document.getElementById('enamore');
+    const galeria = document.getElementById('galeria');
+    const bgEffects = document.getElementById('bgEffects');
+    const clickSound = document.getElementById('clickSound');
+    const clock = document.getElementById('clock');
+
+    const btnCarta = document.getElementById('btnCarta');
+    const btnMusica = document.getElementById('btnMusica');
+    const btnRegresar = document.getElementById('btnRegresar');
+    const btnMomentosInicio = document.getElementById('btnMomentosInicio');
+    const btnVolverInicio = document.getElementById('btnVolverInicio');
+    const btnVolverMusica = document.getElementById('btnVolverMusica');
+    const btnEnamore = document.getElementById('btnEnamore');
+    const btnVolverEnamore = document.getElementById('btnVolverEnamore');
+    const btnGaleria = document.getElementById('btnGaleria');
+    const btnVolverGaleria = document.getElementById('btnVolverGaleria');
+
+    const playClick = () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+    };
+
+    [btnCarta, btnMusica, btnRegresar, btnMomentosInicio, btnVolverInicio, btnVolverMusica, btnEnamore, btnVolverEnamore, btnGaleria, btnVolverGaleria].forEach(b => {
+      if (b) b.addEventListener('click', playClick);
+    });
+
+    btnCarta.addEventListener('click', () => {
+      cardStart.style.opacity = 0;
+      cardStart.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        cardStart.style.display = 'none';
+        container.classList.add('show');
+      }, 500);
+    });
+
+    btnRegresar.addEventListener('click', () => {
+      container.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+    });
+
+    btnMomentosInicio.addEventListener('click', () => {
+      cardStart.style.opacity = 0;
+      cardStart.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        cardStart.style.display = 'none';
+        momentos.classList.add('show');
+      }, 500);
+    });
+
+    btnVolverInicio.addEventListener('click', () => {
+      momentos.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+    });
+
+    btnMusica.addEventListener('click', () => {
+      cardStart.style.opacity = 0;
+      cardStart.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        cardStart.style.display = 'none';
+        musica.classList.add('show');
+      }, 500);
+    });
+
+    btnVolverMusica.addEventListener('click', () => {
+      musica.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+    });
+
+    btnEnamore.addEventListener('click', () => {
+      cardStart.style.opacity = 0;
+      cardStart.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        cardStart.style.display = 'none';
+        enamore.classList.add('show');
+        resetStory();
+      }, 500);
+    });
+
+    btnVolverEnamore.addEventListener('click', () => {
+      enamore.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+    });
+
+    btnGaleria.addEventListener('click', () => {
+      cardStart.style.opacity = 0;
+      cardStart.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        cardStart.style.display = 'none';
+        galeria.classList.add('show');
+      }, 500);
+    });
+
+    btnVolverGaleria.addEventListener('click', () => {
+      galeria.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+    });
+
+    // Partículas de fondo y corazones
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDuration = 10 + Math.random() * 10 + 's';
+      bgEffects.appendChild(particle);
+      setTimeout(() => particle.remove(), 20000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerText = ['❤️', '💕', '💖', '💞'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * 100 + 'vh';
+      const side = Math.floor(Math.random() * 4);
+      let xEnd, yEnd;
+      switch (side) {
+        case 0: // Arriba
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = '-5%';
+          xEnd = (Math.random() - 0.5) * 200 + 'vw';
+          yEnd = '110vh';
+          break;
+        case 1: // Derecha
+          heart.style.right = '-5%';
+          heart.style.top = Math.random() * 100 + 'vh';
+          xEnd = '-110vw';
+          yEnd = (Math.random() - 0.5) * 200 + 'vh';
+          break;
+        case 2: // Abajo
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = '105%';
+          xEnd = (Math.random() - 0.5) * 200 + 'vw';
+          yEnd = '-110vh';
+          break;
+        case 3: // Izquierda
+          heart.style.left = '-5%';
+          heart.style.top = Math.random() * 100 + 'vh';
+          xEnd = '110vw';
+          yEnd = (Math.random() - 0.5) * 200 + 'vh';
+          break;
+      }
+      heart.style.setProperty('--x-end', xEnd);
+      heart.style.setProperty('--y-end', yEnd);
+      heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+      heart.style.animationDuration = 6 + Math.random() * 4 + 's';
+      bgEffects.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createParticle, 600);
+    setInterval(createHeart, 400);
+
+    // Modal y Carousel para galería
+    let slideIndex = 1;
+    const galleryImages = [
+      { src: 'PrimerMensaje.png', alt: 'Primer Mensaje' },
+      { src: 'flores.png', alt: 'Flores Amarillas' },
+      { src: 'ojos.png', alt: 'Ojos Hermosos' },
+      { src: 'SteicyCoral.png', alt: 'Steicy Coral' },
+      { src: 'Freddery.png', alt: 'Freddery' },
+      { src: 'cartaSteicyCoral.png', alt: 'Carta Steicy Coral' }
+    ];
+
+    function openModal(n) {
+      const modal = document.getElementById('photoModal');
+      modal.style.display = 'flex';
+      showSlides(slideIndex = n + 1);
+      setupSwipe();
+    }
+
+    function closeModal() {
+      document.getElementById('photoModal').style.display = 'none';
+    }
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+      playClick();
+    }
+
+    function showSlides(n) {
+      const slides = document.getElementsByClassName("mySlides");
+      if (n > slides.length) { slideIndex = 1; }
+      if (n < 1) { slideIndex = slides.length; }
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+        slides[i].style.transform = "translateX(0)";
+      }
+      slides[slideIndex - 1].style.display = "block";
+    }
+
+    // Swipe para galería
+    let touchStartX = 0, touchEndX = 0, isDragging = false;
+
+    function setupSwipe() {
+      const slideshowContainer = document.getElementById('slideshowContainer');
+      slideshowContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        isDragging = true;
+      });
+
+      slideshowContainer.addEventListener('touchmove', (e) => {
+        if (isDragging) {
+          touchEndX = e.changedTouches[0].screenX;
+          const diffX = touchStartX - touchEndX;
+          const slide = document.getElementsByClassName("mySlides")[slideIndex - 1];
+          slide.style.transform = `translateX(${-diffX}px)`;
+        }
+      });
+
+      slideshowContainer.addEventListener('touchend', (e) => {
+        if (isDragging) {
+          touchEndX = e.changedTouches[0].screenX;
+          const diffX = touchStartX - touchEndX;
+          if (Math.abs(diffX) > 50) {
+            if (diffX > 0) plusSlides(1);
+            else plusSlides(-1);
+          } else {
+            const slide = document.getElementsByClassName("mySlides")[slideIndex - 1];
+            slide.style.transform = "translateX(0)";
+          }
+          isDragging = false;
+        }
+      });
+    }
+
+    // Juego de Historia
+    function nextStep(step) {
+      document.querySelector('.story-step.active').classList.remove('active');
+      document.getElementById('step' + step).classList.add('active');
+      playClick();
+    }
+
+    function prevStep(step) {
+      document.querySelector('.story-step.active').classList.remove('active');
+      document.getElementById('step' + step).classList.add('active');
+      playClick();
+    }
+
+    function resetStory() {
+      document.querySelectorAll('.story-step').forEach(step => step.classList.remove('active'));
+      document.getElementById('step1').classList.add('active');
+    }
+
+    function returnToMain() {
+      enamore.classList.remove('show');
+      setTimeout(() => {
+        cardStart.style.display = 'flex';
+        cardStart.style.opacity = 0;
+        cardStart.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          cardStart.style.opacity = 1;
+          cardStart.style.transform = "scale(1)";
+          cardStart.style.animation = 'fadeInUp 1s ease';
+        }, 50);
+      }, 500);
+      playClick();
+    }
+
+    // Reloj simple
+    function updateClock() {
+      const now = new Date();
+      const options = { timeZone: 'America/Puerto_Rico', hour: '2-digit', minute: '2-digit', hour12: true };
+      const time = now.toLocaleTimeString('en-US', options).toUpperCase();
+      clock.textContent = time;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // Inicializa el reloj
+
+    // Teclado para modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') plusSlides(-1);
+      if (e.key === 'ArrowRight') plusSlides(1);
+    });
+  </script>
+</body>
+</html>
